@@ -21,7 +21,21 @@ pipeline {
 
         stage('Deploy Application') {
                  steps {
-            sh 'docker compose up -d'
+                    withCredentials([string(
+                        credentialsId: 'mysql-root-password',
+                        variable: 'DB_PASSWORD'
+                    )]){
+                        sh '''
+                            cat > .env <<EOF
+                            MYSQL_HOST=db
+                            MYSQL_USER=root
+                            MYSQL_PASSWORD=$DB_PASSWORD
+                            MYSQL_DATABASE=flaskdb
+                            EOF
+                 '''
+
+                    sh 'docker compose up -d'
+                    }
              }
         }
     }
