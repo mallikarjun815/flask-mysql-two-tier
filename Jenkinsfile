@@ -13,5 +13,16 @@ pipeline {
                 sh 'docker build -t flask-mysql-app:latest .'
             }
         }
+        stage('Build Application') {
+              steps {
+                sh 'docker compose build'
+            }
+        }
+
+        stage('Deploy Application') {
+                 steps {
+            sh 'docker compose up -d'
+             }
+        }
     }
 }
